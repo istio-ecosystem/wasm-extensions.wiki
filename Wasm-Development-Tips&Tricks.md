@@ -6,6 +6,11 @@ Some commonly used libraries result in larger than expected Wasm binaries. We ha
 
 It is strongly recommended to enable link-time optimization in Wasm compiler.
 
+### How can I make my modules consume less memory at runtime?
+
+There is a substantial fixed cost in running each individual module. This cost can be amortized by compiling all modules into one mega-module.
+This is likely to produce a module that is smaller than the sum of its parts, as well as more efficient than running several modules one by one.
+
 ## Design
 
 ### Should I store secrets in the Wasm binary?
