@@ -18,6 +18,6 @@ Instead, the secret information should be accessed from an external source. It c
 
 There are two types of data exchange that are supported: sequential and concurrent.
 
-Modules are executed in sequence and share a common context. Modules can store and retrieve generic properties by key from this context. The properties can be schematized with either Protobuf or Flatbuffers to enable structural reads (e.g. reading a field in the value instead of the entire value). Please take a look at `get_property` and `set_property` ABI calls.
+For a single request, modules are executed in sequence and share a common request context. Modules can store and retrieve generic properties by key from this context. The properties can be schematized with either Protobuf or Flatbuffers to enable structural reads (e.g. reading a field in the value instead of the entire value). Please take a look at `get_property` and `set_property` ABI calls.
 
 Each worker as well as the singleton main run in individual threads. Modules running in different workers can concurrently access a global table via `get_shared_data` and `set_shared_data` ABI calls. 
