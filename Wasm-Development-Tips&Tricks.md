@@ -26,3 +26,9 @@ There are two types of data exchange that are supported: sequential and concurre
 For a single request, modules are executed in sequence and share a common request context. Modules can store and retrieve generic properties by key from this context. The properties can be schematized with either Protobuf or Flatbuffers to enable structural reads (e.g. reading a field in the value instead of the entire value). Please take a look at `get_property` and `set_property` ABI calls.
 
 Each worker as well as the singleton main run in individual threads. Modules running in different workers can concurrently access a global table via `get_shared_data` and `set_shared_data` ABI calls. 
+
+### What happens if my module has bugs?
+
+Currently, the host has no protections against liveness bugs in the module. If the module has an infinite loop, the host is not able to take control back, or continue responding to requests.
+
+A panic in the module transitions the VM into a failed state. Typically, this means that no further requests are processed by the host.
